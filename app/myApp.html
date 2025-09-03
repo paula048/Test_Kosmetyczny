@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Test kosmetyczny + testy</title>
+    </head>
+    <body>
+        <H1>Welcome at tests</H1>
+        <div style="background-color: aquamarine;">
+            <p>This button Do Featch</p>
+            <button id="fetchHtmlButton">fetch Page</button>
+        </div>
+
+
+        <script type="module">
+            import { loadPage_productList } from "./app.js";
+
+            document.getElementById("fetchHtmlButton").addEventListener("click", async () => {
+                console.log("Clicked fetch Button");
+                const html = await loadPage_productList(1);
+                console.log("Got HTML:", html.substring(0, 200)); // wyświetlam fragment
+            });
+        </script>
+
+        
+    </body>
+</html>
